@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "EstatesConnect",
+    "slug": "estatesconnect",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "estatesconnect",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.estatesconnect.app"
+    },
+    "android": {
+      "package": "com.estatesconnect.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#113F96"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

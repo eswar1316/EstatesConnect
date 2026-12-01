@@ -1,0 +1,1 @@
+"""EstatesConnect FastAPI backend package."""
