@@ -13,7 +13,8 @@ export interface NavbarProps {
   links: NavLinkItem[];
   actions?: React.ReactNode;
   brandHref?: string;
-  onLinkClick?: (href: string) => void;
+  onBrandClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+  onLinkClick?: (href: string, event: React.MouseEvent<HTMLAnchorElement>) => void;
   className?: string;
 }
 
@@ -21,6 +22,7 @@ export function Navbar({
   links,
   actions,
   brandHref = "#top",
+  onBrandClick,
   onLinkClick,
   className,
 }: NavbarProps) {
@@ -36,6 +38,10 @@ export function Navbar({
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href={brandHref}
+          onClick={(event) => {
+            setMobileOpen(false);
+            onBrandClick?.(event);
+          }}
           className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy text-gold shadow-ec-xs">
@@ -51,7 +57,7 @@ export function Navbar({
             <a
               key={item.href + item.label}
               href={item.href}
-              onClick={() => onLinkClick?.(item.href)}
+              onClick={(event) => onLinkClick?.(item.href, event)}
               className={cn(
                 "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy",
                 item.active
@@ -92,9 +98,9 @@ export function Navbar({
               <a
                 key={item.href + item.label}
                 href={item.href}
-                onClick={() => {
+                onClick={(event) => {
                   setMobileOpen(false);
-                  onLinkClick?.(item.href);
+                  onLinkClick?.(item.href, event);
                 }}
                 className={cn(
                   "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",

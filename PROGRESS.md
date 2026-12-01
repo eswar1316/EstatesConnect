@@ -20,6 +20,14 @@
 - [x] Marketplace & dashboard components (`Navbar`, `Footer`, `PropertyCard`, `SearchBar`, `FilterPanel`, `DashboardSidebar`, `StatCard`, `DataTable`, `Pagination`)
 - [x] Responsive Design System Showcase (`src/pages/DesignSystemShowcase.tsx`) with real estate photography
 
+## Phase 2: EstatesConnect Website Frontend — Complete
+
+- [x] Public pages (`Home`, `About`, `Contact`, `How It Works`, `Property Search`, `Property Details`, `Privacy Policy`, `Terms & Conditions`)
+- [x] Clerk-compatible authentication UI (`Sign In`, `Sign Up`, `Email Verification`, `Forgot Password`) without custom or fake backend auth
+- [x] Buyer Dashboard (`Overview`, `Favourites`, `Recently Viewed`, `Messages`, `Site Visits`, `Offers`, `Profile`) with clearly marked mock visual data
+- [x] Seller Dashboard (`Overview`, `My Properties`, `Add Property`, `Media Uploads`, `KYC Status`, `Enquiries`, `Visits`, `Offers`, `Profile`) with form validation and private storage boundaries
+- [x] Property Details showcase (Gallery + Lightbox, Specifications, Amenities, Legal Summary, Verification Badges, 360° & 3D Viewer Placeholders, Video Tour, Geoapify/Leaflet Map, Contact Seller, Request Visit, Make Offer)
+
 ## Phase 3: FastAPI Backend & Database — Complete
 
 - [x] 17 SQLAlchemy 2.0 ORM tables with UUID primary keys, relationships, indexes, unique/check constraints (`users`, `user_profiles`, `seller_kyc`, `properties`, `property_documents`, `property_media`, `property_amenities`, `conversations`, `messages`, `visit_requests`, `offers`, `transactions`, `reports`, `notifications`, `favourites`, `audit_logs`, `login_sessions`)

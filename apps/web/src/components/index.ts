@@ -10,8 +10,11 @@ export {
   type CardProps,
 } from "@/components/ui/card";
 export { EmptyState, type EmptyStateProps } from "@/components/ui/empty-state";
+export { ErrorState, type ErrorStateProps } from "@/components/ui/error-state";
 export { Input, type InputProps } from "@/components/ui/input";
 export { Modal, type ModalProps } from "@/components/ui/modal";
+export { Select, type SelectOption, type SelectProps } from "@/components/ui/select";
+export { Textarea, type TextareaProps } from "@/components/ui/textarea";
 export {
   PropertyCardSkeleton,
   Skeleton,

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { viewer } from "pannellum";
+import "pannellum";
 import "pannellum/build/pannellum.css";
 
 export interface Panorama360ViewerProps {
@@ -18,9 +18,10 @@ export function Panorama360Viewer({
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el || !panoramaUrl) return;
+    const pannellumApi = window.pannellum;
+    if (!el || !panoramaUrl || !pannellumApi) return;
 
-    const instance = viewer(el, {
+    const instance = pannellumApi.viewer(el, {
       type: "equirectangular",
       panorama: panoramaUrl,
       autoLoad: true,

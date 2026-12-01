@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
@@ -15,6 +15,7 @@ export function Property3DViewer({
   className = "h-64 w-full rounded-lg border bg-slate-950",
 }: Property3DViewerProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
+  const [webglUnavailable, setWebglUnavailable] = useState(false);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -23,34 +24,50 @@ export function Property3DViewer({
     const width = container.clientWidth || 400;
     const height = container.clientHeight || 256;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 1000);
-    camera.position.set(0, 1.5, 4);
+    let renderer: THREE.WebGLRenderer | null = null;
+    try {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 1000);
+      camera.position.set(0, 1.5, 4);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(width, height);
-    container.appendChild(renderer.domElement);
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      container.appendChild(renderer.domElement);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
-    scene.add(ambientLight);
+      const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+      scene.add(ambientLight);
 
-    if (modelUrl) {
-      const loader = new GLTFLoader();
-      loader.load(modelUrl, (gltf) => {
-        scene.add(gltf.scene);
+      if (modelUrl) {
+        const loader = new GLTFLoader();
+        loader.load(modelUrl, (gltf) => {
+          scene.add(gltf.scene);
+          renderer?.render(scene, camera);
+        });
+      } else {
         renderer.render(scene, camera);
-      });
-    } else {
-      renderer.render(scene, camera);
+      }
+      setWebglUnavailable(false);
+    } catch {
+      setWebglUnavailable(true);
     }
 
     return () => {
-      renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
+      if (renderer) {
+        renderer.dispose();
+        if (renderer.domElement.parentNode === container) {
+          container.removeChild(renderer.domElement);
+        }
       }
     };
   }, [modelUrl]);
 
-  return <div ref={mountRef} className={className} />;
+  return (
+    <div ref={mountRef} className={className}>
+      {webglUnavailable ? (
+        <div className="flex h-full items-center justify-center px-4 text-center text-xs text-slate-300">
+          Interactive 3D GLTF Viewport Placeholder (WebGL acceleration unavailable in this browser environment)
+        </div>
+      ) : null}
+    </div>
+  );
 }

@@ -7,12 +7,12 @@ export interface ModalProps {
   open: boolean;
   onClose: () => void;
   title: string;
-  description?: string;
+  description?: string | undefined;
   children: React.ReactNode;
-  footer?: React.ReactNode;
+  footer?: React.ReactNode | undefined;
   size?: "sm" | "md" | "lg";
   dismissOnBackdropClick?: boolean;
-  className?: string;
+  className?: string | undefined;
 }
 
 const SIZE_CLASSES: Record<NonNullable<ModalProps["size"]>, string> = {

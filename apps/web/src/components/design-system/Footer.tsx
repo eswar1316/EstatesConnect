@@ -8,6 +8,7 @@ export interface FooterColumn {
 export interface FooterProps {
   columns?: FooterColumn[];
   tagline?: string;
+  onLinkClick?: (href: string, event: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 const DEFAULT_COLUMNS: FooterColumn[] = [
@@ -40,6 +41,7 @@ const DEFAULT_COLUMNS: FooterColumn[] = [
 export function Footer({
   columns = DEFAULT_COLUMNS,
   tagline = "Verified real estate marketplace connecting buyers and sellers directly with immersive 3D and 360° property viewing.",
+  onLinkClick,
 }: FooterProps) {
   return (
     <footer className="border-t border-navy-secondary bg-navy text-slate-200">
@@ -74,6 +76,7 @@ export function Footer({
                     <li key={link.label}>
                       <a
                         href={link.href}
+                        onClick={(event) => onLinkClick?.(link.href, event)}
                         className="text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:underline"
                       >
                         {link.label}
