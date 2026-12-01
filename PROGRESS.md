@@ -20,6 +20,14 @@
 - [x] Marketplace & dashboard components (`Navbar`, `Footer`, `PropertyCard`, `SearchBar`, `FilterPanel`, `DashboardSidebar`, `StatCard`, `DataTable`, `Pagination`)
 - [x] Responsive Design System Showcase (`src/pages/DesignSystemShowcase.tsx`) with real estate photography
 
+## Phase 3: FastAPI Backend & Database — Complete
+
+- [x] 17 SQLAlchemy 2.0 ORM tables with UUID primary keys, relationships, indexes, unique/check constraints (`users`, `user_profiles`, `seller_kyc`, `properties`, `property_documents`, `property_media`, `property_amenities`, `conversations`, `messages`, `visit_requests`, `offers`, `transactions`, `reports`, `notifications`, `favourites`, `audit_logs`, `login_sessions`)
+- [x] Alembic initial schema migration (`migrations/versions/3624d175457b_initial_17_tables_schema.py`) verified up/down
+- [x] Repository, Service, and Pydantic v2 Schema layers with pagination, filtering, and sorting
+- [x] Versioned `/api/v1` CRUD routers (`users`, `properties`, `favourites`, `conversations`, `messages`, `visits`, `offers`, `transactions`, `reports`, `notifications`)
+- [x] Expanded `pytest` integration & schema test suite
+
 ## Upcoming Phases (Not Implemented Yet)
 
 - [ ] Phase 1: Property Listings, Seller Verification Workflows, and Supabase Private Document Uploads

@@ -1,4 +1,4 @@
-"""Shared FastAPI dependency injectors for authentication, DB, and RBAC."""
+"""Shared FastAPI dependency injectors for authentication, DB, services, and RBAC."""
 
 from collections.abc import Callable, Coroutine
 from typing import Annotated, Any
@@ -15,7 +15,11 @@ from app.core.security import (
 )
 from app.database.session import get_db
 from app.models.user import User, UserRole
+from app.repositories.engagement_repository import EngagementRepository
+from app.repositories.property_repository import PropertyRepository
 from app.repositories.user_repository import UserRepository
+from app.services.engagement_service import EngagementService
+from app.services.property_service import PropertyService
 from app.services.user_service import UserService
 
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -26,6 +30,24 @@ def get_user_service(
 ) -> UserService:
     """Construct request-scoped UserService backed by PostgreSQL."""
     return UserService(UserRepository(db))
+
+
+def get_property_service(
+    db: Annotated[AsyncSession, Depends(get_db)],
+) -> PropertyService:
+    """Construct request-scoped PropertyService backed by PostgreSQL."""
+    return PropertyService(PropertyRepository(db), UserRepository(db))
+
+
+def get_engagement_service(
+    db: Annotated[AsyncSession, Depends(get_db)],
+) -> EngagementService:
+    """Construct request-scoped EngagementService backed by PostgreSQL."""
+    return EngagementService(
+        EngagementRepository(db),
+        UserRepository(db),
+        PropertyRepository(db),
+    )
 
 
 async def get_current_principal(
